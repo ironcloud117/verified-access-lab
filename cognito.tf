@@ -1,3 +1,5 @@
+data "aws_caller_identity" "current" {}
+
 resource "aws_cognito_user_pool" "lab" {
   name                     = "va-lab-users"
   username_attributes      = ["email"]
@@ -17,7 +19,7 @@ resource "aws_cognito_user_pool" "lab" {
 }
 
 resource "aws_cognito_user_pool_domain" "lab" {
-  domain       = "va-lab-691588646615"
+  domain       = "va-lab-${data.aws_caller_identity.current.account_id}"
   user_pool_id = aws_cognito_user_pool.lab.id
 }
 
