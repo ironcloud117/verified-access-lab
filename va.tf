@@ -36,7 +36,7 @@ resource "aws_verifiedaccess_group" "app" {
     when {
       context has "cognito" &&
       context.cognito has "email" &&
-      context.cognito.email == "giovanni.adinolfi@live.it"
+      context.cognito.email == "${var.allowed_email}"
     };
   EOT
 

@@ -74,6 +74,7 @@ when {
 | `alb.tf` | Internal ALB, target group with health check, HTTP listener |
 | `acm.tf` | Public certificate with DNS validation in an existing Route 53 hosted zone |
 | `cognito.tf` | User pool (admin-created users only), hosted login domain, OIDC app client |
+| `variables.tf` | `allowed_email`: the only user allowed by the Cedar policy |
 | `va.tf` | Trust provider, Verified Access instance, group with Cedar policy, endpoint, DNS record |
 
 ## 5. Variant: administrative access with Session Manager
@@ -121,10 +122,10 @@ Prerequisites: Terraform >= 1.10, AWS CLI with an SSO profile, a public Route 53
 
 ```bash
 terraform init
-terraform plan
-terraform apply      # endpoint creation takes ~15 minutes
+terraform plan  -var allowed_email=user@example.com
+terraform apply -var allowed_email=user@example.com     # endpoint creation takes ~15 minutes
 # create a test user in the Cognito user pool, then open https://app.<domain>
-terraform destroy
+terraform destroy -var allowed_email=user@example.com
 ```
 
 Region `eu-west-1`. All resources carry the tags `Project`, `ManagedBy` and `Owner` for cost tracking.
